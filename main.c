@@ -1,9 +1,10 @@
+#include <stdio.h>
+#include <stdbool.h>
+
 #include "include/oiia_cat.h"
 #include "include/norg_eQuiz.h"
 #include "include/norg_gui.h"
-
-#include <stdio.h>
-#include <stdbool.h>
+#include "include/R_FARBDECODIERER.h"
 
 void melanie_dog()
 {
@@ -16,7 +17,6 @@ void melanie_dog()
     printf("\n");
     printf("   Hechel hechel! :)\n");
 
-    return 0;
 }
 
 int main(void)
@@ -31,7 +31,7 @@ int main(void)
 
         printf("Was fuer eine Programm willst du:\n");
         printf("1: Elektizitaetsquiz (NORG)\n");
-        printf("2: Programm 2\n");
+        printf("2: Farbdecodierer (Die Gefährten des Rings)\n");
         printf("3: Programm 3\n");
         printf("4: Programm 4\n");
         printf("5: Programm 5\n");
@@ -52,7 +52,7 @@ int main(void)
             break;
 
         case 2:
-            printf("Programm 2\n");
+            rf_starten();
             break;
 
         case 3:
