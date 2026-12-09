@@ -4,7 +4,7 @@
 int main(void)
 {
     bool programm_works = true;
-    int input_var = 0;
+    int input_var = 20;
     while (programm_works)
     {
         printf("--------------------------------------------\n");
@@ -24,6 +24,8 @@ int main(void)
         printf("0: Exit\n");
         printf("Input: ");
         scanf_s("%d", &input_var);
+
+        getchar();
 
         switch (input_var)
         {
@@ -70,6 +72,10 @@ int main(void)
         case 0:
             printf("Exit: Goodbye\n");
             programm_works = false;
+            break;
+
+        case 20:
+            printf("Ungueltige Eingabe");
             break;
 
         default:
