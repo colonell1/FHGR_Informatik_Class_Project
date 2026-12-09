@@ -1,5 +1,8 @@
+#include "include/oiia_cat.h"
+
 #include <stdio.h>
 #include <stdbool.h>
+
 
 int main(void)
 {
@@ -66,7 +69,7 @@ int main(void)
             break;
 
         case 10:
-            printf("Gugus\n");
+            oiia_cat_run();
             break;
 
         case 0:

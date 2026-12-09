@@ -3,5 +3,7 @@ project(FHGR_Informatik_Class_Project VERSION 0.1.0 LANGUAGES C)
 
 add_executable(FHGR_Informatik_Class_Project 
 main.c
+src/oiia_cat.c
+src/oiia_cat_sound.c
 )
 
