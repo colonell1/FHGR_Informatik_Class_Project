@@ -1,0 +1,80 @@
+#include <stdio.h>
+#include <stdbool.h>
+
+int main(void)
+{
+    bool programm_works = true;
+    int input_var = 0;
+    while (programm_works)
+    {
+        printf("--------------------------------------------\n");
+        printf("Welcome the the School Supercomputer F H G R\n");
+        printf("--------------------------------------------\n");
+
+        printf("Was fuer eine Programm willst du:\n");
+        printf("1: Programm 1\n");
+        printf("2: Programm 2\n");
+        printf("3: Programm 3\n");
+        printf("4: Programm 4\n");
+        printf("5: Programm 5\n");
+        printf("6: Programm 6\n");
+        printf("7: Programm 7\n");
+        printf("8: Programm 8\n");
+        printf("9: Programm 9\n");
+        printf("0: Exit\n");
+        printf("Input: ");
+        scanf_s("%d", &input_var);
+
+        switch (input_var)
+        {
+        case 1:
+            printf("Programm 1\n");
+            break;
+
+        case 2:
+            printf("Programm 2\n");
+            break;
+
+        case 3:
+            printf("Programm 3\n");
+            break;
+
+        case 4:
+            printf("Programm 4\n");
+            break;
+
+        case 5:
+            printf("Programm 5\n");
+            break;
+
+        case 6:
+            printf("Programm 6\n");
+            break;
+
+        case 7:
+            printf("Programm 7\n");
+            break;
+
+        case 8:
+            printf("Programm 8\n");
+            break;
+
+        case 9:
+            printf("Programm 9\n");
+            break;
+
+        case 10:
+            printf("Gugus\n");
+            break;
+
+        case 0:
+            printf("Exit: Goodbye\n");
+            programm_works = false;
+            break;
+
+        default:
+            printf("Fehler\n");
+            break;
+        }
+    }
+}
