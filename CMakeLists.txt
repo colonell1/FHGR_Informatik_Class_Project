@@ -5,5 +5,7 @@ add_executable(FHGR_Informatik_Class_Project
 main.c
 src/oiia_cat.c
 src/oiia_cat_sound.c
+src/norg_gui.c
+src/norg_eQuiz.c
 )
 

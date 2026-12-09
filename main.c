@@ -1,4 +1,6 @@
 #include "include/oiia_cat.h"
+#include "include/norg_eQuiz.h"
+#include "include/norg_gui.h"
 
 #include <stdio.h>
 #include <stdbool.h>
@@ -15,7 +17,7 @@ int main(void)
         printf("--------------------------------------------\n");
 
         printf("Was fuer eine Programm willst du:\n");
-        printf("1: Programm 1\n");
+        printf("1: Elektizitaetsquiz (NORG)\n");
         printf("2: Programm 2\n");
         printf("3: Programm 3\n");
         printf("4: Programm 4\n");
@@ -33,7 +35,7 @@ int main(void)
         switch (input_var)
         {
         case 1:
-            printf("Programm 1\n");
+            eQuiz();
             break;
 
         case 2:
