@@ -5,6 +5,19 @@
 #include <stdio.h>
 #include <stdbool.h>
 
+void melanie_dog()
+{
+
+    printf(" / \\__\n");
+    printf("(    @\\___\n");
+    printf(" /         O\n");
+    printf("/   (_____/\n");
+    printf("/_____/   U\n");
+    printf("\n");
+    printf("   Hechel hechel! :)\n");
+
+    return 0;
+}
 
 int main(void)
 {
@@ -77,6 +90,11 @@ int main(void)
         case 0:
             printf("Exit: Goodbye\n");
             programm_works = false;
+            break;
+
+        case 22:
+            melanie_dog();
+            Sleep(2000);
             break;
 
         case 20:
