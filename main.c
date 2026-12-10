@@ -31,7 +31,7 @@ int main(void)
 
         printf("Was fuer eine Programm willst du:\n");
         printf("1: Elektizitaetsquiz (NORG)\n");
-        printf("2: Farbdecodierer (Die Gefährten des Rings)\n");
+        printf("2: Farbdecodierer (Die Gefaehrten des Rings)\n");
         printf("3: Programm 3\n");
         printf("4: Programm 4\n");
         printf("5: Programm 5\n");
