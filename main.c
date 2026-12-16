@@ -12,6 +12,7 @@
 #include "include/zahlenumwandler.h"
 #include "include/team_elektronik.h"
 #include "include/formelsammlung.h"
+#include "include/cap1.h"
 
 static void clear_input_buffer(void)
 {
@@ -71,7 +72,7 @@ int main(void)
         printf("4: Zahlenumwandler (Zahlenumwandler)\n");
         printf("5: Formelsammlung\n");
         printf("6: Formeln loesen Elektronik (Giftzwerge, Valeria, Maelle, Lea, Dennise)\n");
-        printf("7: Programm 7\n");
+        printf("7: Giona\n");
         printf("8: Programm 8\n");
         printf("9: Programm 9\n");
         printf("10: Exit\n");
@@ -121,7 +122,7 @@ int main(void)
             break;
 
         case 7:
-            printf("Programm 7\n");
+            giona_func();
             break;
 
         case 8:
