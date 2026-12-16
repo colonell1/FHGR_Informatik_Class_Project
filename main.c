@@ -22,7 +22,7 @@ void melanie_dog()
 int main(void)
 {
     bool programm_works = true;
-    int input_var = 20;
+    int input_var = 0;
     while (programm_works)
     {
         printf("--------------------------------------------\n");
@@ -39,7 +39,7 @@ int main(void)
         printf("7: Programm 7\n");
         printf("8: Programm 8\n");
         printf("9: Programm 9\n");
-        printf("0: Exit\n");
+        printf("10: Exit\n");
         printf("Input: ");
         scanf_s("%d", &input_var);
 
@@ -83,11 +83,11 @@ int main(void)
             printf("Programm 9\n");
             break;
 
-        case 10:
+        case 11:
             oiia_cat_run();
             break;
 
-        case 0:
+        case 10:
             printf("Exit: Goodbye\n");
             programm_works = false;
             break;
@@ -97,8 +97,8 @@ int main(void)
             Sleep(2000);
             break;
 
-        case 20:
-            printf("Ungueltige Eingabe");
+        case 0:
+            printf("Fehler\n");
             break;
 
         default:
@@ -106,4 +106,5 @@ int main(void)
             break;
         }
     }
+    system("pause");
 }
