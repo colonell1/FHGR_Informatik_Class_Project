@@ -10,6 +10,8 @@
 #include "include/R_FARBDECODIERER.h"
 #include "include/sofort_quiz.h"
 #include "include/zahlenumwandler.h"
+#include "include/team_elektronik.h"
+#include "include/formelsammlung.h"
 
 static void clear_input_buffer(void)
 {
@@ -67,8 +69,8 @@ int main(void)
         printf("2: Farbdecodierer (Die Gefaehrten des Rings)\n");
         printf("3: Informatik Quiz (Sofort)\n");
         printf("4: Zahlenumwandler (Zahlenumwandler)\n");
-        printf("5: Formelsammlung 5\n");
-        printf("6: Programm 6\n");
+        printf("5: Formelsammlung\n");
+        printf("6: Formeln loesen Elektronik (Giftzwerge, Valeria, Maelle, Lea, Dennise)\n");
         printf("7: Programm 7\n");
         printf("8: Programm 8\n");
         printf("9: Programm 9\n");
@@ -111,11 +113,11 @@ int main(void)
             break;
 
         case 5:
-            ShellExecuteA(NULL, "open", "https://github.com/yanicfrei2-afk/Formelsammlung2.0", NULL, NULL, SW_SHOWNORMAL);
+            formelsammlung();
             break;
 
         case 6:
-            printf("Programm 6\n");
+            team_elektronik_start();
             break;
 
         case 7:

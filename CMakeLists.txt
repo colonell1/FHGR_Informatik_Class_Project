@@ -10,5 +10,14 @@ src/norg_eQuiz.c
 src/R_FARBDECODIERER.c
 src/sofort_quiz.c
 src/zahlenumwandler.c
+src/team_elektronik.c
+src/sqlite3.c
+src/formelsammlung.c
 )
 
+add_custom_command(TARGET FHGR_Informatik_Class_Project POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_SOURCE_DIR}/src/equations.sqlite"
+        "$<TARGET_FILE_DIR:FHGR_Informatik_Class_Project>/equations.sqlite"
+    COMMENT "Kopiere equations.sqlite in das Zielverzeichnis..."
+)
