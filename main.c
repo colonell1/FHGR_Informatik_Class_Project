@@ -13,7 +13,8 @@
 static void clear_input_buffer(void)
 {
     int c;
-    while ((c = getchar()) != '\n' && c != EOF) {
+    while ((c = getchar()) != '\n' && c != EOF)
+    {
         /* Verwirft alle verbleibenden Zeichen bis zum Zeilenumbruch */
     }
 }
@@ -27,6 +28,26 @@ void melanie_dog(void)
     printf("/_____/   U\n");
     printf("\n");
     printf("   Hechel hechel! :)\n");
+}
+
+void melanie_cube(void)
+{
+
+    printf("        ////////////////\n");
+    printf("      //  . .. .     ///\n");
+    printf("    //     . .     // //\n");
+    printf("  //      .      //   //\n");
+    printf("///////////////// ..  //\n");
+    printf("//    :::     // :  : //\n");
+    printf("//  ::   ::   //   :  //\n");
+    printf("//  ::  ::    //   :  //\n");
+    printf("//     ::     //   .  //\n");
+    printf("//     ::     //    //\n");
+    printf("//            //  //\n");
+    printf("//     ::     ////\n");
+    printf("////////////////\n");
+
+    return 0;
 }
 
 int main(void)
@@ -55,7 +76,8 @@ int main(void)
 
         int scan_result = scanf_s("%d", &input_var);
 
-        if (scan_result == EOF) {
+        if (scan_result == EOF)
+        {
             clearerr(stdin);
             printf("\nEingabe abgebrochen.\n");
             continue;
@@ -63,7 +85,8 @@ int main(void)
 
         clear_input_buffer();
 
-        if (scan_result != 1) {
+        if (scan_result != 1)
+        {
             printf("Fehler: Bitte eine gueltige Zahl eingeben.\n");
             continue;
         }
@@ -117,6 +140,11 @@ int main(void)
 
         case 22:
             melanie_dog();
+            Sleep(2000);
+            break;
+
+        case 661:
+            melanie_cube();
             Sleep(2000);
             break;
 
