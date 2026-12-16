@@ -16,6 +16,7 @@ src/formelsammlung.c
 src/cap1.c
 src/Common.c
 src/math_time_game.c
+src/Unit_Converter.c
 )
 
 add_custom_command(TARGET FHGR_Informatik_Class_Project POST_BUILD

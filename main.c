@@ -14,6 +14,7 @@
 #include "include/formelsammlung.h"
 #include "include/cap1.h"
 #include "include/math_time_game.h"
+#include "include/Unit_Converter.h"
 
 static void clear_input_buffer(void)
 {
@@ -71,12 +72,13 @@ int main(void)
         printf("2: Farbdecodierer (Die Gefaehrten des Rings)\n");
         printf("3: Informatik Quiz (Sofort)\n");
         printf("4: Zahlenumwandler (Zahlenumwandler)\n");
-        printf("5: Formelsammlung\n");
+        printf("5: Formelsammlung (FBK)\n");
         printf("6: Formeln loesen Elektronik (Giftzwerge, Valeria, Maelle, Lea, Dennise)\n");
-        printf("7: Giona\n");
-        printf("8: Mathe Game\n");
-        printf("9: Programm 9\n");
-        printf("10: Exit\n");
+        printf("7: Mengen (GIR)\n");
+        printf("8: Mathe Game (TJA)\n");
+        printf("9: Unit Converter (Cyril)\n");
+        printf("11: Exit\n");
+        printf("--------------------------------------------\n");
         printf("Input: ");
 
         int scan_result = scanf_s("%d", &input_var);
@@ -131,15 +133,19 @@ int main(void)
             break;
 
         case 9:
-            printf("Programm 9\n");
+            unit_converter();
             break;
 
         case 10:
+            printf("10");
+            break;
+
+        case 11:
             printf("Exit: Goodbye\n");
             programm_works = false;
             break;
 
-        case 11:
+        case 12:
             oiia_cat_run();
             break;
 
@@ -156,7 +162,6 @@ int main(void)
         case 661:
             ShellExecuteA(NULL, "open", "https://youtu.be/dQw4w9WgXcQ?si=sWSJRfaBOcQ0P6ch", NULL, NULL, SW_SHOWNORMAL);
             break;
-
 
         default:
             printf("Fehler\n");
