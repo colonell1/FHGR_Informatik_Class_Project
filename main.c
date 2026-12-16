@@ -15,6 +15,7 @@
 #include "include/cap1.h"
 #include "include/math_time_game.h"
 #include "include/Unit_Converter.h"
+#include "include/studienplan.h"
 
 static void clear_input_buffer(void)
 {
@@ -77,6 +78,7 @@ int main(void)
         printf("7: Mengen (GIR)\n");
         printf("8: Mathe Game (TJA)\n");
         printf("9: Unit Converter (Cyril)\n");
+        printf("10: Studienplan (Leo, Ignazio)\n");
         printf("11: Exit\n");
         printf("--------------------------------------------\n");
         printf("Input: ");
@@ -137,7 +139,7 @@ int main(void)
             break;
 
         case 10:
-            printf("10");
+            studienplan_func();
             break;
 
         case 11:
