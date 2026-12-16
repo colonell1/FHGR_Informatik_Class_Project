@@ -8,5 +8,6 @@ src/oiia_cat_sound.c
 src/norg_gui.c
 src/norg_eQuiz.c
 src/R_FARBDECODIERER.c
+src/sofort_quiz.c
 )
 

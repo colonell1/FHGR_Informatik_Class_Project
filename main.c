@@ -5,6 +5,7 @@
 #include "include/norg_eQuiz.h"
 #include "include/norg_gui.h"
 #include "include/R_FARBDECODIERER.h"
+#include "include/sofort_quiz.h"
 
 void melanie_dog()
 {
@@ -32,7 +33,7 @@ int main(void)
         printf("Was fuer eine Programm willst du:\n");
         printf("1: Elektizitaetsquiz (NORG)\n");
         printf("2: Farbdecodierer (Die Gefaehrten des Rings)\n");
-        printf("3: Programm 3\n");
+        printf("3: (Sofort)\n");
         printf("4: Programm 4\n");
         printf("5: Programm 5\n");
         printf("6: Programm 6\n");
@@ -56,7 +57,7 @@ int main(void)
             break;
 
         case 3:
-            printf("Programm 3\n");
+            infomartik_ubungTest();
             break;
 
         case 4:
