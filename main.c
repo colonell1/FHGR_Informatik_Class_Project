@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #include <windows.h>
+#include <shellapi.h>
 
 #include "include/oiia_cat.h"
 #include "include/norg_eQuiz.h"
@@ -66,7 +67,7 @@ int main(void)
         printf("2: Farbdecodierer (Die Gefaehrten des Rings)\n");
         printf("3: Informatik Quiz (Sofort)\n");
         printf("4: Zahlenumwandler (Zahlenumwandler)\n");
-        printf("5: Programm 5\n");
+        printf("5: Formelsammlung 5\n");
         printf("6: Programm 6\n");
         printf("7: Programm 7\n");
         printf("8: Programm 8\n");
@@ -110,7 +111,7 @@ int main(void)
             break;
 
         case 5:
-            printf("Programm 5\n");
+            ShellExecuteA(NULL, "open", "https://github.com/yanicfrei2-afk/Formelsammlung2.0", NULL, NULL, SW_SHOWNORMAL);
             break;
 
         case 6:
@@ -143,10 +144,15 @@ int main(void)
             Sleep(2000);
             break;
 
-        case 661:
+        case 111:
             melanie_cube();
             Sleep(2000);
             break;
+
+        case 661:
+            ShellExecuteA(NULL, "open", "https://youtu.be/dQw4w9WgXcQ?si=sWSJRfaBOcQ0P6ch", NULL, NULL, SW_SHOWNORMAL);
+            break;
+
 
         default:
             printf("Fehler\n");
