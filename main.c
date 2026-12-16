@@ -1,5 +1,7 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <stdbool.h>
+#include <windows.h>
 
 #include "include/oiia_cat.h"
 #include "include/norg_eQuiz.h"
@@ -7,9 +9,16 @@
 #include "include/R_FARBDECODIERER.h"
 #include "include/sofort_quiz.h"
 
-void melanie_dog()
+static void clear_input_buffer(void)
 {
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF) {
+        /* Verwirft alle verbleibenden Zeichen bis zum Zeilenumbruch */
+    }
+}
 
+void melanie_dog(void)
+{
     printf(" / \\__\n");
     printf("(    @\\___\n");
     printf(" /         O\n");
@@ -17,23 +26,23 @@ void melanie_dog()
     printf("/_____/   U\n");
     printf("\n");
     printf("   Hechel hechel! :)\n");
-
 }
 
 int main(void)
 {
     bool programm_works = true;
     int input_var = 0;
+
     while (programm_works)
     {
         printf("--------------------------------------------\n");
-        printf("Welcome the the School Supercomputer F H G R\n");
+        printf("Welcome to the School Supercomputer F H G R\n");
         printf("--------------------------------------------\n");
 
-        printf("Was fuer eine Programm willst du:\n");
-        printf("1: Elektizitaetsquiz (NORG)\n");
+        printf("Was fuer ein Programm willst du:\n");
+        printf("1: Elektrizitaetsquiz (NORG)\n");
         printf("2: Farbdecodierer (Die Gefaehrten des Rings)\n");
-        printf("3: (Sofort)\n");
+        printf("3: Informatik Quiz (Sofort)\n");
         printf("4: Programm 4\n");
         printf("5: Programm 5\n");
         printf("6: Programm 6\n");
@@ -42,14 +51,27 @@ int main(void)
         printf("9: Programm 9\n");
         printf("10: Exit\n");
         printf("Input: ");
-        scanf_s("%d", &input_var);
 
-        getchar();
+        int scan_result = scanf_s("%d", &input_var);
+
+        if (scan_result == EOF) {
+            clearerr(stdin);
+            printf("\nEingabe abgebrochen.\n");
+            continue;
+        }
+
+        clear_input_buffer();
+
+        if (scan_result != 1) {
+            printf("Fehler: Bitte eine gueltige Zahl eingeben.\n");
+            continue;
+        }
 
         switch (input_var)
         {
         case 1:
             eQuiz();
+            clear_input_buffer_if_needed:; // Falls eQuiz() Reste hinterlaesst
             break;
 
         case 2:
@@ -84,13 +106,13 @@ int main(void)
             printf("Programm 9\n");
             break;
 
-        case 11:
-            oiia_cat_run();
-            break;
-
         case 10:
             printf("Exit: Goodbye\n");
             programm_works = false;
+            break;
+
+        case 11:
+            oiia_cat_run();
             break;
 
         case 22:
@@ -98,14 +120,12 @@ int main(void)
             Sleep(2000);
             break;
 
-        case 0:
-            printf("Fehler\n");
-            break;
-
         default:
             printf("Fehler\n");
             break;
         }
     }
+
     system("pause");
+    return 0;
 }

@@ -1,4 +1,5 @@
-#pragma once
+#ifndef SOFORT_QUIZ_H
+#define SOFORT_QUIZ_H
 
 typedef struct {
     const char *text;
@@ -9,3 +10,5 @@ typedef struct {
 } Frage;
 
 void infomartik_ubungTest(void);
+
+#endif /* SOFORT_QUIZ_H */

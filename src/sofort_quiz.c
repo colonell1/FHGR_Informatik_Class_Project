@@ -1,10 +1,8 @@
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
 #include <ctype.h>
 #include "../include/sofort_quiz.h"
-
 
 static const Frage fragen[] = {
     {"Welches ist ein wichtiges Zahlensystem beim Programmieren?", "Oktal", "Binaer", "Beide", 'c'},
@@ -45,9 +43,9 @@ static const Frage fragen[] = {
     {"Was ist kein Datentyp?", "Float", "Short", "Keines", 'c'},
     {"Was ist ein Basic Data Type?", "Pointer", "Character", "Enum", 'b'},
     {"Welchen Datentyp gibt es nicht?", "Long double", "Short short int", "Unsigned char", 'b'},
-	
-	 /* ---------- Verzweigungen & Schleifen (aus Word) ---------- */
-    {"Will man je nach Bedingung verschiedene Codeabschnitte ausfuehren, verwendet man?", "For-Schleife", "While-Schleife","If-Verzweigung", 'c'},
+
+    /* ---------- Verzweigungen & Schleifen (aus Word) ---------- */
+    {"Will man je nach Bedingung verschiedene Codeabschnitte ausfuehren, verwendet man?", "For-Schleife", "While-Schleife", "If-Verzweigung", 'c'},
     {"Wann wird der else-Block ausgefuehrt?", "Wenn die if-Bedingung falsch ist.", "Wenn die if-Bedingung wahr ist.", "Bei jedem Schleifendurchlauf", 'a'},
     {"Wofuer wird switch-case verwendet?", "Um verschiedene moegliche Werte einer Variable zu ueberpruefen", "Um eine Schleife unendlich oft auszufuehren", "Um Variablen zu deklarieren", 'a'},
     {"Was bewirkt break innerhalb einer Schleife?", "Es startet die Schleife erneut.", "Es beendet die Schleife sofort.", "Es ueberspringt nur einen Durchlauf.", 'b'},
@@ -86,6 +84,14 @@ static const Frage fragen[] = {
     {"Welcher Ausdruck ist bei einem Array a gleichbedeutend mit *(a + 1)?", "a[0]", "a[2]", "a[1]", 'c'}
 };
 
+static void clear_input_buffer(void)
+{
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF) {
+        /* Verwirft alle verbleibenden Zeichen bis zum Zeilenumbruch */
+    }
+}
+
 static int stelle_frage(const Frage *f)
 {
     char eingabeUser;
@@ -93,26 +99,37 @@ static int stelle_frage(const Frage *f)
     printf("\n%s\n", f->text);
     printf("a) %s\nb) %s\nc) %s\n", f->a, f->b, f->c);
 
-    do {
-        printf("Deine Antwort (a/b/c): ");
-        scanf(" %c", &eingabeUser);
+    while (1) {
+        printf("Deine Antwort (a/b/c oder q zum Abbrechen): ");
+
+        if (scanf(" %c", &eingabeUser) != 1) {
+            clearerr(stdin);
+            return -1;
+        }
+
+        clear_input_buffer();
         eingabeUser = tolower((unsigned char)eingabeUser);
-    } while (eingabeUser != 'a' && eingabeUser != 'b' && eingabeUser != 'c');
 
-    return eingabeUser == f->richtig;   // 1 = richtig, 0 = falsch
+        if (eingabeUser == 'q') {
+            return -1;
+        }
+        if (eingabeUser == 'a' || eingabeUser == 'b' || eingabeUser == 'c') {
+            return eingabeUser == f->richtig;   // 1 = richtig, 0 = falsch
+        }
+
+        printf("Ungueltige Eingabe. Bitte nur a, b, c oder q eingeben.\n");
+    }
 }
-
 
 void infomartik_ubungTest(void)
 {
     int anzahl = sizeof(fragen) / sizeof(fragen[0]);
-    int benutzt[110] = {0};
+    int benutzt[sizeof(fragen) / sizeof(fragen[0])] = {0};
     int punkte = 0;
 
-    srand(time(NULL));
+    srand((unsigned int)time(NULL));
 
     for (int runde = 0; runde < 10; runde++) {
-
         int i;
         do {
             i = rand() % anzahl;
@@ -121,7 +138,11 @@ void infomartik_ubungTest(void)
 
         printf("\nFrage %d:", runde + 1);
 
-        if (stelle_frage(&fragen[i])) {
+        int ergebnis = stelle_frage(&fragen[i]);
+        if (ergebnis == -1) {
+            printf("\nQuiz abgebrochen.\n");
+            return;
+        } else if (ergebnis == 1) {
             printf("Richtig!\n");
             punkte++;                 // nur bei richtig erhoehen
         } else {
