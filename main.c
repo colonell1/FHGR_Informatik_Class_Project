@@ -8,6 +8,7 @@
 #include "include/norg_gui.h"
 #include "include/R_FARBDECODIERER.h"
 #include "include/sofort_quiz.h"
+#include "include/zahlenumwandler.h"
 
 static void clear_input_buffer(void)
 {
@@ -43,7 +44,7 @@ int main(void)
         printf("1: Elektrizitaetsquiz (NORG)\n");
         printf("2: Farbdecodierer (Die Gefaehrten des Rings)\n");
         printf("3: Informatik Quiz (Sofort)\n");
-        printf("4: Programm 4\n");
+        printf("4: Zahlenumwandler (Zahlenumwandler)\n");
         printf("5: Programm 5\n");
         printf("6: Programm 6\n");
         printf("7: Programm 7\n");
@@ -71,7 +72,6 @@ int main(void)
         {
         case 1:
             eQuiz();
-            clear_input_buffer_if_needed:; // Falls eQuiz() Reste hinterlaesst
             break;
 
         case 2:
@@ -83,7 +83,7 @@ int main(void)
             break;
 
         case 4:
-            printf("Programm 4\n");
+            zahlenumwandler_menu();
             break;
 
         case 5:
