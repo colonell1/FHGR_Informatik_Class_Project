@@ -15,6 +15,7 @@ src/sqlite3.c
 src/formelsammlung.c
 src/cap1.c
 src/Common.c
+src/math_time_game.c
 )
 
 add_custom_command(TARGET FHGR_Informatik_Class_Project POST_BUILD

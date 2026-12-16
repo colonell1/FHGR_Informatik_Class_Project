@@ -13,6 +13,7 @@
 #include "include/team_elektronik.h"
 #include "include/formelsammlung.h"
 #include "include/cap1.h"
+#include "include/math_time_game.h"
 
 static void clear_input_buffer(void)
 {
@@ -73,7 +74,7 @@ int main(void)
         printf("5: Formelsammlung\n");
         printf("6: Formeln loesen Elektronik (Giftzwerge, Valeria, Maelle, Lea, Dennise)\n");
         printf("7: Giona\n");
-        printf("8: Programm 8\n");
+        printf("8: Mathe Game\n");
         printf("9: Programm 9\n");
         printf("10: Exit\n");
         printf("Input: ");
@@ -126,7 +127,7 @@ int main(void)
             break;
 
         case 8:
-            printf("Programm 8\n");
+            math_time_game();
             break;
 
         case 9:
